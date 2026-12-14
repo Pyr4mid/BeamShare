@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BeamShare</string>
+    <string name="tagline">شارك ملفاتك مع أي جهاز فيه متصفح</string>
+
+    <string name="step1_title">إيه اللي عايز تشاركه؟</string>
+    <string name="step1_hint">تقدر تختار أكتر من نوع. المتصفح هيعرض الأنواع اللي تختارها بس.</string>
+    <string name="icon_app">🧩</string>
+    <string name="icon_music">🎵</string>
+    <string name="icon_video">🎬</string>
+    <string name="icon_files">📄</string>
+    <string name="cat_app">تطبيقات</string>
+    <string name="cat_app_sub">APK للتطبيقات المثبتة</string>
+    <string name="cat_music">موسيقى</string>
+    <string name="cat_music_sub">أغاني وصوتيات</string>
+    <string name="cat_video">فيديو</string>
+    <string name="cat_video_sub">مقاطع ومسلسلات</string>
+    <string name="cat_files">ملفات</string>
+    <string name="cat_files_sub">صور ومستندات + المستلم</string>
+    <string name="check">✓ مختار</string>
+    <string name="pick_one">اختار نوع واحد على الأقل</string>
+
+    <string name="step2_title">طريقة الاتصال</string>
+    <string name="step2_hint">اختار إزاي الجهاز التاني هيوصل بالموبايل.</string>
+    <string name="mode_wifi">واي فاي</string>
+    <string name="mode_wifi_sub">الجهاز التاني على نفس الراوتر</string>
+    <string name="mode_hotspot">هوت سبوت</string>
+    <string name="mode_hotspot_sub">من غير راوتر، الموبايل يعمل شبكة</string>
+
+    <string name="next">التالي</string>
+    <string name="back">رجوع</string>
+    <string name="change">تغيير الإعدادات</string>
+
+    <string name="status_stopped">السيرفر متوقف</string>
+    <string name="status_running">السيرفر شغال</string>
+    <string name="open_on_device">افتح العنوان ده على الكمبيوتر أو الآيفون</string>
+    <string name="copy">نسخ</string>
+    <string name="copied">تم النسخ</string>
+    <string name="start_server">تشغيل السيرفر</string>
+    <string name="stop_server">إيقاف السيرفر</string>
+    <string name="no_address">مفيش عنوان في الوضع ده</string>
+    <string name="no_address_hint">فعّل الواي فاي أو الهوت سبوت الأول، وبعدين ارجع للتطبيق.</string>
+    <string name="storage">المساحة الفاضية: %1$s</string>
+    <string name="sharing">بتشارك: %1$s</string>
+    <string name="keep_open">سيب التطبيق شغال. السيرفر بيقف لما تدوس إيقاف.\nعلى المتصفح: تاب «استلام» للرفع، وتاب «إرسال» للتنزيل.</string>
+    <string name="notification_channel">حالة السيرفر</string>
+    <string name="notification_title">BeamShare شغال</string>
+</resources>
