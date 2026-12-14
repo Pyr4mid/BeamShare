@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0F14">
+<title>BeamShare</title>
+<style>
+  :root{
+    --bg:#0B0F14; --card:#141C24; --stroke:#22303C; --text:#E6EDF3;
+    --muted:#8B98A5; --accent:#16C79A; --accent-dim:#0E8A6B; --danger:#F0616D;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Noto Naskh Arabic",system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  body{min-height:100vh;display:flex;flex-direction:column}
+  header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;
+    gap:12px;padding:14px 18px;background:rgba(11,15,20,.86);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--stroke)}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:18px;letter-spacing:.2px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+  .ver{font-size:11px;color:var(--muted);font-weight:400;border:1px solid var(--stroke);
+    padding:1px 7px;border-radius:20px}
+  .free{font-size:12px;color:var(--muted)}
+  .tabs{display:flex;gap:6px;padding:14px 18px 0;max-width:900px;width:100%;margin:0 auto}
+  .tab{flex:1;padding:12px 10px;border-radius:12px;border:1px solid var(--stroke);background:transparent;
+    color:var(--muted);font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;transition:.15s}
+  .tab:hover{color:var(--text);border-color:#2d4152}
+  .tab.active{background:var(--accent);border-color:var(--accent);color:#07130F}
+  main{flex:1;width:100%;max-width:900px;margin:0 auto;padding:16px 18px 40px}
+  .pane{display:none;animation:fade .18s ease}
+  .pane.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .drop{border:1.5px dashed #2d4152;border-radius:18px;padding:34px 18px;text-align:center;
+    cursor:pointer;transition:.18s;background:var(--card)}
+  .drop:hover,.drop.over{border-color:var(--accent);background:#12211f}
+  .drop h2{margin:12px 0 4px;font-size:17px}
+  .drop p{margin:0;color:var(--muted);font-size:13px}
+  .drop svg{width:38px;height:38px;stroke:var(--accent);fill:none;stroke-width:1.6}
+  .queue{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+  .item{background:var(--card);border:1px solid var(--stroke);border-radius:14px;padding:12px 14px}
+  .row{display:flex;align-items:center;gap:10px}
+  .row .name{flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .row .size{font-size:12px;color:var(--muted);white-space:nowrap}
+  .bar{height:5px;border-radius:4px;background:#1d2a35;margin-top:9px;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent-dim),var(--accent));
+    transition:width .12s linear}
+  .status{font-size:12px;color:var(--muted);margin-top:7px}
+  .status.ok{color:var(--accent)}
+  .status.err{color:var(--danger)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .chip{padding:8px 14px;border-radius:20px;border:1px solid var(--stroke);background:transparent;
+    color:var(--muted);font-size:13px;cursor:pointer;font-family:inherit;transition:.15s}
+  .chip:hover{color:var(--text)}
+  .chip.active{background:#12211f;border-color:var(--accent);color:var(--accent)}
+  .search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--stroke);
+    background:var(--card);color:var(--text);font-size:14px;font-family:inherit;margin-bottom:12px;outline:none}
+  .search:focus{border-color:var(--accent)}
+  .list{display:flex;flex-direction:column;gap:8px}
+  .file{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--stroke);
+    border-radius:14px;padding:11px 14px}
+  .icon{width:38px;height:38px;border-radius:11px;background:#12211f;display:flex;align-items:center;
+    justify-content:center;flex:0 0 38px;color:var(--accent);font-size:15px;font-weight:700}
+  .meta{flex:1;min-width:0}
+  .meta .n{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .meta .s{font-size:12px;color:var(--muted);margin-top:2px}
+  .actions{display:flex;gap:6px}
+  .btn{padding:8px 14px;border-radius:10px;border:1px solid var(--stroke);background:transparent;
+    color:var(--text);font-size:13px;cursor:pointer;text-decoration:none;font-family:inherit;white-space:nowrap}
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#07130F;font-weight:600}
+  .note{margin-top:16px;font-size:13px;color:var(--muted);line-height:1.7}
+  .empty{text-align:center;padding:34px 10px;color:var(--muted);font-size:14px;line-height:1.8}
+  .tip{margin-top:14px;background:#101820;border:1px solid var(--stroke);border-radius:14px;padding:14px 16px}
+  .tip-t{font-size:13.5px;color:var(--text)}
+  .tip-s{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.7}
+  .chip.refresh{margin-inline-start:auto;border-style:dashed}
+  footer{text-align:center;font-size:11.5px;color:#5d6b78;padding:18px}
+  @media (max-width:520px){
+    .row .size{display:none}
+    header{padding:12px 14px}
+    .tabs{padding:12px 14px 0}
+    main{padding:14px 14px 34px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="dot"></span> BeamShare <span class="ver" id="ver">1.0</span></div>
+  <div class="free" id="free"></div>
+</header>
+
+<div class="tabs">
+  <button class="tab active" data-tab="recv" type="button">استلام</button>
+  <button class="tab" data-tab="send" type="button">إرسال</button>
+</div>
+
+<main>
+  <section id="recv" class="pane active">
+    <div class="drop" id="drop">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 16V4m0 0L7 9m5-5 5 5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" stroke-linecap="round"/>
+      </svg>
+      <h2>اسحب الملفات هنا</h2>
+      <p>أو اضغط لاختيار ملفات من الجهاز · أي حجم</p>
+      <input type="file" id="fileInput" multiple hidden>
+    </div>
+    <div class="queue" id="queue"></div>
+    <div class="tip">
+      <div class="tip-t">الملفات المستلمة بتتحفظ في <bdi>Download/BeamShare</bdi></div>
+      <div class="tip-s">وتظهر على طول في تاب «إرسال» جاهزة تتنزّل على أي جهاز تاني.</div>
+    </div>
+    <div class="note" id="recvNote"></div>
+  </section>
+
+  <section id="send" class="pane">
+    <div class="chips" id="chips"></div>
+    <input class="search" id="search" placeholder="ابحث بالاسم…" autocomplete="off">
+    <div class="list" id="list"></div>
+    <div class="note" id="sendNote"></div>
+  </section>
+</main>
+
+<footer>BeamShare — الملفات بتتنقل على شبكتك المحلية بس</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { cat: "received", items: [], filter: "" };
+
+  function humanSize(b) {
+    if (b === null || b === undefined || b < 0) return "?";
+    if (b < 1024) return b + " B";
+    var kb = b / 1024;
+    if (kb < 1024) return Math.round(kb) + " KB";
+    var mb = kb / 1024;
+    if (mb < 1024) return mb.toFixed(1) + " MB";
+    return (mb / 1024).toFixed(2) + " GB";
+  }
+
+  function esc(v) {
+    return String(v === undefined || v === null ? "" : v)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  // ---------------------------------------------------------------- tabs
+  var tabs = document.querySelectorAll(".tab");
+  for (var i = 0; i < tabs.length; i++) {
+    tabs[i].addEventListener("click", function () {
+      var name = this.getAttribute("data-tab");
+      for (var j = 0; j < tabs.length; j++) tabs[j].classList.remove("active");
+      this.classList.add("active");
+      var panes = document.querySelectorAll(".pane");
+      for (var k = 0; k < panes.length; k++) panes[k].classList.remove("active");
+      $(name).classList.add("active");
+      if (name === "send") loadList();
+    });
+  }
+
+  // -------------------------------------------------------------- status
+  function loadStatus() {
+    fetch("/api/status", { cache: "no-store" }).then(function (r) { return r.json(); })
+      .then(function (s) {
+        $("ver").textContent = s.version || "1.0";
+        $("free").innerHTML = "مساحة فاضية <bdi>" + esc(s.freeText || "?") + "</bdi>";
+        buildChips(s.cats);
+      }).catch(function () {});
+  }
+
+  // --------------------------------------------------------------- chips
+  var CAT_LABELS = [
+    { key: "app", cat: "app", label: "تطبيقات" },
+    { key: "music", cat: "music", label: "أغاني" },
+    { key: "video", cat: "video", label: "فيديو" },
+    { key: "files", cat: "received", label: "مستلم" },
+    { key: "files", cat: "document", label: "مستندات" }
+  ];
+  var chipsKey = "";
+
+  function buildChips(selected) {
+    var picked = (selected && selected.length) ? selected : ["app", "music", "video", "files"];
+    var key = picked.join(",");
+    if (key === chipsKey) return;
+    chipsKey = key;
+    var box = $("chips");
+    box.textContent = "";
+    var first = null;
+    CAT_LABELS.forEach(function (c) {
+      if (picked.indexOf(c.key) < 0) return;
+      var b = el("button", "chip", c.label);
+      b.type = "button";
+      b.setAttribute("data-cat", c.cat);
+      b.addEventListener("click", function () {
+        var all = box.querySelectorAll(".chip");
+        for (var i = 0; i < all.length; i++) all[i].classList.remove("active");
+        b.classList.add("active");
+        state.cat = c.cat;
+        loadList();
+      });
+      box.appendChild(b);
+      if (!first) first = b;
+    });
+    var r = el("button", "chip refresh", "تحديث");
+    r.type = "button";
+    r.addEventListener("click", function () { loadList(); });
+    box.appendChild(r);
+    if (first) {
+      first.classList.add("active");
+      state.cat = first.getAttribute("data-cat");
+    }
+    if ($("send").classList.contains("active")) loadList();
+  }
+
+  // -------------------------------------------------------------- upload
+  var pending = [];
+  var busy = false;
+
+  function addRow(file) {
+    var wrap = el("div", "item");
+    var row = el("div", "row");
+    var name = el("div", "name", file.name);
+    var size = el("div", "size");
+    size.innerHTML = "<bdi>" + humanSize(file.size) + "</bdi>";
+    row.appendChild(name);
+    row.appendChild(size);
+    var bar = el("div", "bar");
+    var fill = el("i");
+    bar.appendChild(fill);
+    var status = el("div", "status", "في الانتظار…");
+    wrap.appendChild(row);
+    wrap.appendChild(bar);
+    wrap.appendChild(status);
+    $("queue").appendChild(wrap);
+    return { file: file, fill: fill, status: status };
+  }
+
+  function uploadOne(entry) {
+    return new Promise(function (resolve) {
+      var xhr = new XMLHttpRequest();
+      xhr.open("POST", "/upload", true);
+      xhr.setRequestHeader("X-File-Name", encodeURIComponent(entry.file.name));
+      xhr.setRequestHeader("X-File-Type", entry.file.type || "application/octet-stream");
+      xhr.setRequestHeader("Content-Type", "application/octet-stream");
+      xhr.upload.onprogress = function (e) {
+        if (!e.lengthComputable) return;
+        var pct = Math.round((e.loaded / e.total) * 100);
+        entry.fill.style.width = pct + "%";
+        entry.status.className = "status";
+        entry.status.textContent = pct + "%  ·  " + humanSize(e.loaded) + " / " + humanSize(e.total);
+      };
+      xhr.onload = function () {
+        if (xhr.status === 200) {
+          var res = {};
+          try { res = JSON.parse(xhr.responseText); } catch (err) { res = {}; }
+          entry.fill.style.width = "100%";
+          entry.status.className = "status ok";
+          entry.status.innerHTML = "تم الاستلام · اتحفظ في <bdi>Download/BeamShare</bdi>";
+          if (res.saved) entry.status.title = res.saved;
+        } else {
+          var msg = "فشل";
+          try { msg = JSON.parse(xhr.responseText).error || msg; } catch (err2) {}
+          entry.status.className = "status err";
+          entry.status.textContent = "فشل: " + msg;
+        }
+        resolve();
+      };
+      xhr.onerror = function () {
+        entry.status.className = "status err";
+        entry.status.textContent = "الاتصال اتقطع";
+        resolve();
+      };
+      xhr.send(entry.file);
+    });
+  }
+
+  function pump() {
+    if (busy) return;
+    var next = pending.shift();
+    if (!next) return;
+    busy = true;
+    uploadOne(next).then(function () {
+      busy = false;
+      if (pending.length === 0) {
+        loadStatus();
+        if (state.cat === "received" && $("send").classList.contains("active")) loadList();
+      }
+      pump();
+    });
+  }
+
+  function enqueue(files) {
+    if (!files || !files.length) return;
+    $("recvNote").textContent = "";
+    for (var i = 0; i < files.length; i++) {
+      var entry = addRow(files[i]);
+      pending.push(entry);
+    }
+    pump();
+  }
+
+  var drop = $("drop");
+  drop.addEventListener("click", function () { $("fileInput").click(); });
+  $("fileInput").addEventListener("change", function () {
+    enqueue(this.files);
+    this.value = "";
+  });
+  ["dragenter", "dragover"].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("over"); });
+  });
+  ["dragleave", "drop"].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("over"); });
+  });
+  drop.addEventListener("drop", function (e) {
+    if (e.dataTransfer && e.dataTransfer.files) enqueue(e.dataTransfer.files);
+  });
+  window.addEventListener("dragover", function (e) { e.preventDefault(); });
+  window.addEventListener("drop", function (e) { e.preventDefault(); });
+
+  // ---------------------------------------------------------------- list
+
+  $("search").addEventListener("input", function () {
+    state.filter = this.value.trim().toLowerCase();
+    render();
+  });
+
+  function loadList() {
+    $("sendNote").textContent = "بيحمّل…";
+    fetch("/api/list?cat=" + encodeURIComponent(state.cat), { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        state.items = data.items || [];
+        $("sendNote").textContent = data.note || "";
+        render();
+      })
+      .catch(function () {
+        state.items = [];
+        $("sendNote").textContent = "مش قادر يجيب القائمة. جرّب تحديث الصفحة.";
+        render();
+      });
+  }
+
+  function iconFor(item) {
+    var m = (item.mime || "").toLowerCase();
+    var n = (item.name || "").toLowerCase();
+    if (m.indexOf("image") === 0) return "IMG";
+    if (m.indexOf("video") === 0) return "VID";
+    if (m.indexOf("audio") === 0) return "AUD";
+    if (m.indexOf("android.package") >= 0 || n.slice(-4) === ".apk") return "APK";
+    if (m.indexOf("pdf") >= 0) return "PDF";
+    if (m.indexOf("zip") >= 0) return "ZIP";
+    return "FILE";
+  }
+
+  function render() {
+    var list = $("list");
+    list.textContent = "";
+    var items = state.items.filter(function (it) {
+      return !state.filter || (it.name || "").toLowerCase().indexOf(state.filter) >= 0;
+    });
+    if (items.length === 0) {
+      var empty = el("div", "empty", state.filter ? "مفيش نتائج بالاسم ده." : "مفيش ملفات هنا لسه.");
+      list.appendChild(empty);
+      return;
+    }
+    items.forEach(function (it) {
+      var row = el("div", "file");
+      row.appendChild(el("div", "icon", iconFor(it)));
+      var meta = el("div", "meta");
+      meta.appendChild(el("div", "n", it.name || "ملف"));
+      var sub = el("div", "s");
+      sub.innerHTML = "<bdi>" + esc(it.sizeText || humanSize(it.size)) + "</bdi>";
+      if (it.extra && it.extra !== "تم استلامه") sub.innerHTML += " · " + esc(it.extra);
+      meta.appendChild(sub);
+      row.appendChild(meta);
+
+      var actions = el("div", "actions");
+      var href = "/download?cat=" + encodeURIComponent(state.cat) + "&id=" + encodeURIComponent(it.id);
+      var mime = (it.mime || "");
+      if (mime.indexOf("image/") === 0 || mime.indexOf("video/") === 0) {
+        var view = el("a", "btn", "معاينة");
+        view.href = href + "&inline=1";
+        view.target = "_blank";
+        view.rel = "noopener";
+        actions.appendChild(view);
+      }
+      var dl = el("a", "btn primary", "تنزيل");
+      dl.href = href;
+      dl.setAttribute("download", it.name || "file");
+      actions.appendChild(dl);
+      row.appendChild(actions);
+      list.appendChild(row);
+    });
+  }
+
+  buildChips(null);
+  loadStatus();
+  setInterval(loadStatus, 20000);
+})();
+</script>
+</body>
+</html>
