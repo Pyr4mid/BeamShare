@@ -140,7 +140,22 @@ public class BeamServer extends NanoHTTPD {
         if (cat == null || cat.isEmpty()) {
             cat = "received";
         }
-        MediaRepo.Result res = MediaRepo.list(ctx, cat);
+        MediaRepo.Result res = new MediaRepo.Result();
+        if ("received".equals(cat)) {
+            res = MediaRepo.list(ctx, cat);
+        } else {
+            for (Picks.Item it : Picks.byCat(Picks.load(ctx), cat)) {
+                MediaRepo.Item row = new MediaRepo.Item();
+                row.id = it.uri;
+                row.name = it.name;
+                row.size = it.size;
+                row.mime = it.mime;
+                res.items.add(row);
+            }
+            if (res.items.isEmpty()) {
+                res.note = "مفيش عناصر في القسم ده. اختارها من التطبيق الأول.";
+            }
+        }
         StringBuilder sb = new StringBuilder(1024);
         sb.append("{\"cat\":\"").append(Http.escapeJson(cat)).append("\",\"note\":\"")
                 .append(Http.escapeJson(res.note == null ? "" : res.note)).append("\",\"items\":[");
@@ -192,9 +207,6 @@ public class BeamServer extends NanoHTTPD {
     }
 
     private Response downloadContent(Uri u, String rangeHeader, boolean inline) throws IOException {
-        if (!"media".equals(u.getAuthority())) {
-            return json(Response.Status.FORBIDDEN, "{\"error\":\"unsupported uri\"}");
-        }
         ContentResolver cr = ctx.getContentResolver();
         ParcelFileDescriptor pfd = cr.openFileDescriptor(u, "r");
         if (pfd == null) {
