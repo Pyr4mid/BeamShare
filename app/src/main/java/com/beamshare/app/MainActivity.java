@@ -50,7 +50,7 @@ public class MainActivity extends Activity {
     private View step2;
     private View step3;
 
-    private LinearLayout cardApp;
+    private LinearLayout cardImage;
     private LinearLayout cardMusic;
     private LinearLayout cardVideo;
     private LinearLayout cardFiles;
@@ -58,10 +58,6 @@ public class MainActivity extends Activity {
     private LinearLayout cardWifi;
     private LinearLayout cardHotspot;
 
-    private TextView checkApp;
-    private TextView checkMusic;
-    private TextView checkVideo;
-    private TextView checkFiles;
     private TextView appsCount;
     private TextView tvPicks;
     private TextView tvPicksRun;
@@ -81,9 +77,17 @@ public class MainActivity extends Activity {
     private Button btnToggle;
     private Button btnCopy;
     private Button btnChange;
-    private RadioGroup rgMode;
-    private RadioButton rbWifi;
-    private RadioButton rbHotspot;
+    private TextView checkWifi;
+    private TextView checkHotspot;
+    private TextView stepPill1;
+    private TextView stepPill2;
+    private TextView stepPill3;
+    private View hotspotIntro;
+    private View runBlock;
+    private Button btnHotspotReady;
+    private Button btnBackFromHotspot;
+    private int mode;
+    private boolean hotspotReady;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private SharedPreferences prefs;
@@ -110,7 +114,7 @@ public class MainActivity extends Activity {
         step2 = findViewById(R.id.step2);
         step3 = findViewById(R.id.step3);
 
-        cardApp = (LinearLayout) findViewById(R.id.cardApp);
+        cardImage = (LinearLayout) findViewById(R.id.cardImage);
         cardMusic = (LinearLayout) findViewById(R.id.cardMusic);
         cardVideo = (LinearLayout) findViewById(R.id.cardVideo);
         cardFiles = (LinearLayout) findViewById(R.id.cardFiles);
@@ -118,10 +122,6 @@ public class MainActivity extends Activity {
         cardWifi = (LinearLayout) findViewById(R.id.cardWifi);
         cardHotspot = (LinearLayout) findViewById(R.id.cardHotspot);
 
-        checkApp = (TextView) findViewById(R.id.checkApp);
-        checkMusic = (TextView) findViewById(R.id.checkMusic);
-        checkVideo = (TextView) findViewById(R.id.checkVideo);
-        checkFiles = (TextView) findViewById(R.id.checkFiles);
         appsCount = (TextView) findViewById(R.id.appsCount);
         tvPicks = (TextView) findViewById(R.id.tvPicks);
         tvPicksRun = (TextView) findViewById(R.id.tvPicksRun);
@@ -141,21 +141,19 @@ public class MainActivity extends Activity {
         btnToggle = (Button) findViewById(R.id.btnToggle);
         btnCopy = (Button) findViewById(R.id.btnCopy);
         btnChange = (Button) findViewById(R.id.btnChange);
-        rgMode = (RadioGroup) findViewById(R.id.rgMode);
-        rbWifi = (RadioButton) findViewById(R.id.rbWifi);
-        rbHotspot = (RadioButton) findViewById(R.id.rbHotspot);
+        checkWifi = (TextView) findViewById(R.id.checkWifi);
+        checkHotspot = (TextView) findViewById(R.id.checkHotspot);
+        stepPill1 = (TextView) findViewById(R.id.stepPill1);
+        stepPill2 = (TextView) findViewById(R.id.stepPill2);
+        stepPill3 = (TextView) findViewById(R.id.stepPill3);
+        hotspotIntro = findViewById(R.id.hotspotIntro);
+        runBlock = findViewById(R.id.runBlock);
+        btnHotspotReady = (Button) findViewById(R.id.btnHotspotReady);
+        btnBackFromHotspot = (Button) findViewById(R.id.btnBackFromHotspot);
 
         prefs = getSharedPreferences("beamshare", MODE_PRIVATE);
-        if (prefs.getBoolean("hotspot", false)) {
-            rbHotspot.setChecked(true);
-        } else {
-            rbWifi.setChecked(true);
-        }
-
-        checkApp.setVisibility(View.GONE);
-        checkMusic.setVisibility(View.GONE);
-        checkVideo.setVisibility(View.GONE);
-        checkFiles.setVisibility(View.GONE);
+        mode = prefs.getInt("mode", 1);
+        renderMode();
 
         cardVideo.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -175,7 +173,7 @@ public class MainActivity extends Activity {
                 openPicker("*/*");
             }
         });
-        cardApp.setOnClickListener(new View.OnClickListener() {
+        cardImage.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 openPicker("image/*");
@@ -198,24 +196,26 @@ public class MainActivity extends Activity {
         cardWifi.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                rbWifi.setChecked(true);
-                prefs.edit().putBoolean("hotspot", false).apply();
-                shownQr = "";
+                setMode(mode == 1 ? 0 : 1);
             }
         });
         cardHotspot.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                rbHotspot.setChecked(true);
-                prefs.edit().putBoolean("hotspot", true).apply();
-                shownQr = "";
+                setMode(mode == 2 ? 0 : 2);
             }
         });
-        rgMode.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
+        btnHotspotReady.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onCheckedChanged(RadioGroup group, int checkedId) {
-                prefs.edit().putBoolean("hotspot", checkedId == R.id.rbHotspot).apply();
-                shownQr = "";
+            public void onClick(View v) {
+                hotspotReady = true;
+                update();
+            }
+        });
+        btnBackFromHotspot.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                showStep(2);
             }
         });
 
@@ -238,6 +238,11 @@ public class MainActivity extends Activity {
         next2.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                if (mode == 0) {
+                    Toast.makeText(MainActivity.this, R.string.mode_pick_one, Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                hotspotReady = false;
                 askPermissionsThenStart();
                 showStep(3);
             }
@@ -404,8 +409,41 @@ public class MainActivity extends Activity {
 
     // ------------------------------------------------------------- steps
 
+    private void setMode(int m) {
+        mode = m;
+        prefs.edit().putInt("mode", m).apply();
+        shownQr = "";
+        renderMode();
+    }
+
+    private void renderMode() {
+        cardWifi.setSelected(mode == 1);
+        cardHotspot.setSelected(mode == 2);
+        checkWifi.setVisibility(mode == 1 ? View.VISIBLE : View.INVISIBLE);
+        checkHotspot.setVisibility(mode == 2 ? View.VISIBLE : View.INVISIBLE);
+    }
+
+    private void updatePills(int n) {
+        stepPill1.setSelected(n == 1);
+        stepPill2.setSelected(n == 2);
+        stepPill3.setSelected(n == 3);
+        stepPill1.setTextColor(getResources().getColor(n == 1 ? R.color.accent : R.color.muted));
+        stepPill2.setTextColor(getResources().getColor(n == 2 ? R.color.accent : R.color.muted));
+        stepPill3.setTextColor(getResources().getColor(n == 3 ? R.color.accent : R.color.muted));
+    }
+
+    private boolean hotspotIfacePresent() {
+        for (NetUtils.Addr a : NetUtils.ipv4()) {
+            if (NetUtils.isHotspotIface(a.iface)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private void showStep(int n) {
         step = n;
+        updatePills(n);
         step1.setVisibility(n == 1 ? View.VISIBLE : View.GONE);
         step2.setVisibility(n == 2 ? View.VISIBLE : View.GONE);
         step3.setVisibility(n == 3 ? View.VISIBLE : View.GONE);
@@ -542,7 +580,7 @@ public class MainActivity extends Activity {
     // ------------------------------------------------------------ render
 
     private boolean hotspotMode() {
-        return rbHotspot.isChecked();
+        return mode == 2;
     }
 
     private String currentUrl() {
@@ -552,6 +590,12 @@ public class MainActivity extends Activity {
     }
 
     private void update() {
+        boolean needHotspot = mode == 2 && !hotspotReady && !hotspotIfacePresent();
+        hotspotIntro.setVisibility(needHotspot ? View.VISIBLE : View.GONE);
+        runBlock.setVisibility(needHotspot ? View.GONE : View.VISIBLE);
+        if (needHotspot) {
+            return;
+        }
         boolean running = ServerState.running;
         List<NetUtils.Addr> addrs = NetUtils.ipv4();
         String ip = NetUtils.pick(addrs, hotspotMode());
