@@ -38,6 +38,11 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".AppsActivity"
+            android:exported="false"
+            android:label="@string/pick_apps" />
+
         <service
             android:name=".ServerService"
             android:exported="false"
