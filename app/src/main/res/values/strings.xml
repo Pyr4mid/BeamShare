@@ -3,29 +3,49 @@
     <string name="app_name">BeamShare</string>
     <string name="tagline">شارك ملفاتك مع أي جهاز فيه متصفح</string>
 
-    <string name="step1_title">إيه اللي عايز تشاركه؟</string>
-    <string name="step1_hint">تقدر تختار أكتر من نوع. المتصفح هيعرض الأنواع اللي تختارها بس.</string>
-    <string name="icon_app">🧩</string>
-    <string name="icon_music">🎵</string>
-    <string name="icon_video">🎬</string>
-    <string name="icon_files">📄</string>
-    <string name="cat_app">تطبيقات</string>
-    <string name="cat_app_sub">APK للتطبيقات المثبتة</string>
-    <string name="cat_music">موسيقى</string>
-    <string name="cat_music_sub">أغاني وصوتيات</string>
-    <string name="cat_video">فيديو</string>
-    <string name="cat_video_sub">مقاطع ومسلسلات</string>
-    <string name="cat_files">ملفات</string>
-    <string name="cat_files_sub">صور ومستندات + المستلم</string>
-    <string name="check">✓ مختار</string>
-    <string name="pick_one">اختار نوع واحد على الأقل</string>
+    <string name="step1_pill">١ الملفات</string>
+    <string name="step2_pill">٢ الاتصال</string>
+    <string name="step3_pill">٣ التشغيل</string>
 
-    <string name="step2_title">طريقة الاتصال</string>
-    <string name="step2_hint">اختار إزاي الجهاز التاني هيوصل بالموبايل.</string>
+    <string name="step1_title">إيه اللي هتشاركه؟</string>
+    <string name="step1_hint">دوس على النوع واختار من ملفات الموبايل. تقدر تختار من أكتر من نوع.</string>
+    <string name="tile_add">+ إضافة</string>
+    <string name="pick_video">فيديو</string>
+    <string name="pick_image">صور</string>
+    <string name="pick_music">موسيقى</string>
+    <string name="pick_files">ملفات</string>
+    <string name="pick_apps_card">تطبيقات</string>
+    <string name="pick_apps_card_sub">اختار من التطبيقات المتثبتة</string>
+    <string name="icon_video">🎬</string>
+    <string name="icon_image">🖼️</string>
+    <string name="icon_music">🎵</string>
+    <string name="icon_files">📄</string>
+    <string name="icon_app">🧩</string>
+    <string name="icon_wifi">📶</string>
+    <string name="icon_hotspot">📡</string>
+    <string name="check_mark">✓</string>
+
+    <string name="picks_title">اللي هتشاركه</string>
+    <string name="picks_empty">لسه مختارتش حاجة.\nدوس على أي نوع فوق واختار ملفات من جهازك.</string>
+    <string name="picks_count">%1$d عنصر مختار</string>
+    <string name="picks_more">و%1$d غيرهم</string>
+    <string name="clear_picks">مسح كل الاختيارات</string>
+    <string name="apps_added">تمت إضافة %1$d تطبيق</string>
+    <string name="pick_one">اختار ملف واحد على الأقل الأول</string>
+
+    <string name="step2_title">هتوصل إزاي؟</string>
+    <string name="step2_hint">اختار طريقة واحدة بس. الجهاز التاني لازم يبقى على نفس الشبكة.</string>
     <string name="mode_wifi">واي فاي</string>
     <string name="mode_wifi_sub">الجهاز التاني على نفس الراوتر</string>
     <string name="mode_hotspot">هوت سبوت</string>
-    <string name="mode_hotspot_sub">من غير راوتر، الموبايل يعمل شبكة</string>
+    <string name="mode_hotspot_sub">الموبايل يعمل شبكة والجهاز يتوصل بيها</string>
+    <string name="mode_pick_one">اختار واي فاي أو هوت سبوت الأول</string>
+    <string name="mode_tap_again">دوس تاني على الاختيار المحدد لو عايز تلغيه.</string>
+
+    <string name="hotspot_title">شغّل الهوت سبوت الأول</string>
+    <string name="hotspot_hint">التطبيق مش بيشغّل الهوت سبوت لوحده، النظام هو اللي بيعمله. اعمل الخطوات دي وبعدها كمّل.</string>
+    <string name="hotspot_steps">١. افتح إعدادات الموبايل ← الهوت سبوت والشبكة.\n٢. شغّل الهوت سبوت واعرف اسم الشبكة والباسورد.\n٣. من الجهاز التاني (كمبيوتر أو آيفون) اتصل بالشبكة دي.\n٤. ارجع هنا ودوس الزرار اللي تحت.</string>
+    <string name="hotspot_ready">شغّلت الهوت سبوت، كمّل</string>
 
     <string name="next">التالي</string>
     <string name="back">رجوع</string>
@@ -34,7 +54,7 @@
     <string name="status_stopped">السيرفر متوقف</string>
     <string name="status_running">السيرفر شغال</string>
     <string name="open_on_device">افتح العنوان ده على الكمبيوتر أو الآيفون</string>
-    <string name="copy">نسخ</string>
+    <string name="copy">نسخ العنوان</string>
     <string name="copied">تم النسخ</string>
     <string name="start_server">تشغيل السيرفر</string>
     <string name="stop_server">إيقاف السيرفر</string>
@@ -42,7 +62,13 @@
     <string name="no_address_hint">فعّل الواي فاي أو الهوت سبوت الأول، وبعدين ارجع للتطبيق.</string>
     <string name="storage">المساحة الفاضية: %1$s</string>
     <string name="sharing">بتشارك: %1$s</string>
-    <string name="keep_open">سيب التطبيق شغال. السيرفر بيقف لما تدوس إيقاف.\nعلى المتصفح: تاب «استلام» للرفع، وتاب «إرسال» للتنزيل.</string>
+    <string name="keep_open">سيب التطبيق شغال. على المتصفح: تاب «استلام» للرفع، وتاب «إرسال» للتنزيل.</string>
+
+    <string name="pick_apps">اختار التطبيقات</string>
+    <string name="pick_apps_hint">دوس على التطبيق عشان تختاره أو تشيله، وبعدين «تم».</string>
+    <string name="done">تم</string>
+    <string name="cat_app">تطبيق</string>
+
     <string name="notification_channel">حالة السيرفر</string>
     <string name="notification_title">BeamShare شغال</string>
 </resources>
