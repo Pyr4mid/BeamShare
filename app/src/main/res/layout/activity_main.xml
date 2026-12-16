@@ -4,25 +4,29 @@
     android:layout_height="match_parent"
     android:background="@color/bg">
 
-    <!-- ==================== STEP 1: what to share ==================== -->
+    <!-- ==================== STEP 1: pick what to share ==================== -->
     <ScrollView
         android:id="@+id/step1"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:fillViewport="true">
+        android:fillViewport="true"
+        android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:paddingStart="20dp"
+            android:paddingTop="18dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="24dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/app_name"
                 android:textColor="@color/text"
-                android:textSize="26sp"
+                android:textSize="24sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -31,19 +35,62 @@
                 android:layout_marginTop="2dp"
                 android:text="@string/tagline"
                 android:textColor="@color/muted"
-                android:textSize="13sp" />
+                android:textSize="12.5sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/stepPill1"
+                    android:layout_width="0dp"
+                    android:layout_height="34dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pill"
+                    android:gravity="center"
+                    android:text="@string/step1_pill"
+                    android:textColor="@color/accent"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/stepPill2"
+                    android:layout_width="0dp"
+                    android:layout_height="34dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pill"
+                    android:gravity="center"
+                    android:text="@string/step2_pill"
+                    android:textColor="@color/muted"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/stepPill3"
+                    android:layout_width="0dp"
+                    android:layout_height="34dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pill"
+                    android:gravity="center"
+                    android:text="@string/step3_pill"
+                    android:textColor="@color/muted"
+                    android:textSize="12sp" />
+            </LinearLayout>
 
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="26dp"
+                android:layout_marginTop="22dp"
                 android:text="@string/step1_title"
                 android:textColor="@color/text"
-                android:textSize="19sp"
+                android:textSize="21sp"
                 android:textStyle="bold" />
 
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="@string/step1_hint"
@@ -57,94 +104,74 @@
                 android:orientation="horizontal">
 
                 <LinearLayout
-                    android:id="@+id/cardApp"
+                    android:id="@+id/cardVideo"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="104dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_cat"
                     android:clickable="true"
                     android:focusable="true"
-                    android:orientation="vertical"
-                    android:padding="14dp">
+                    android:gravity="center"
+                    android:orientation="vertical">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/icon_app"
-                        android:textSize="22sp" />
+                        android:text="@string/icon_video"
+                        android:textSize="26sp" />
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="@string/cat_app"
-                        android:textColor="@color/text"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="@string/cat_app_sub"
-                        android:textColor="@color/muted"
-                        android:textSize="11.5sp" />
-
-                    <TextView
-                        android:id="@+id/checkApp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:text="@string/check"
+                        android:text="@string/pick_video"
+                        android:textColor="@color/text"
+                        android:textSize="14.5sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/tile_add"
                         android:textColor="@color/accent"
-                        android:textSize="13sp"
-                        android:visibility="invisible" />
+                        android:textSize="11.5sp" />
                 </LinearLayout>
 
                 <LinearLayout
-                    android:id="@+id/cardMusic"
+                    android:id="@+id/cardImage"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="104dp"
                     android:layout_marginStart="10dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_cat"
                     android:clickable="true"
                     android:focusable="true"
-                    android:orientation="vertical"
-                    android:padding="14dp">
+                    android:gravity="center"
+                    android:orientation="vertical">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/icon_music"
-                        android:textSize="22sp" />
+                        android:text="@string/icon_image"
+                        android:textSize="26sp" />
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="@string/cat_music"
-                        android:textColor="@color/text"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="@string/cat_music_sub"
-                        android:textColor="@color/muted"
-                        android:textSize="11.5sp" />
-
-                    <TextView
-                        android:id="@+id/checkMusic"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:text="@string/check"
+                        android:text="@string/pick_image"
+                        android:textColor="@color/text"
+                        android:textSize="14.5sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/tile_add"
                         android:textColor="@color/accent"
-                        android:textSize="13sp"
-                        android:visibility="invisible" />
+                        android:textSize="11.5sp" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -155,228 +182,384 @@
                 android:orientation="horizontal">
 
                 <LinearLayout
-                    android:id="@+id/cardVideo"
+                    android:id="@+id/cardMusic"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="104dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_cat"
                     android:clickable="true"
                     android:focusable="true"
-                    android:orientation="vertical"
-                    android:padding="14dp">
+                    android:gravity="center"
+                    android:orientation="vertical">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/icon_video"
-                        android:textSize="22sp" />
+                        android:text="@string/icon_music"
+                        android:textSize="26sp" />
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="@string/cat_video"
-                        android:textColor="@color/text"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="@string/cat_video_sub"
-                        android:textColor="@color/muted"
-                        android:textSize="11.5sp" />
-
-                    <TextView
-                        android:id="@+id/checkVideo"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:text="@string/check"
+                        android:text="@string/pick_music"
+                        android:textColor="@color/text"
+                        android:textSize="14.5sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/tile_add"
                         android:textColor="@color/accent"
-                        android:textSize="13sp"
-                        android:visibility="invisible" />
+                        android:textSize="11.5sp" />
                 </LinearLayout>
 
                 <LinearLayout
                     android:id="@+id/cardFiles"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="104dp"
                     android:layout_marginStart="10dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_cat"
                     android:clickable="true"
                     android:focusable="true"
-                    android:orientation="vertical"
-                    android:padding="14dp">
+                    android:gravity="center"
+                    android:orientation="vertical">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/icon_files"
-                        android:textSize="22sp" />
+                        android:textSize="26sp" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="@string/cat_files"
+                        android:layout_marginTop="6dp"
+                        android:text="@string/pick_files"
+                        android:textColor="@color/text"
+                        android:textSize="14.5sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/tile_add"
+                        android:textColor="@color/accent"
+                        android:textSize="11.5sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cardApps"
+                android:layout_width="match_parent"
+                android:layout_height="72dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_cat"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/icon_app"
+                    android:textSize="24sp" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/pick_apps_card"
                         android:textColor="@color/text"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="@string/cat_files_sub"
-                        android:textColor="@color/muted"
-                        android:textSize="11.5sp" />
-
-                    <TextView
-                        android:id="@+id/checkFiles"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:text="@string/check"
-                        android:textColor="@color/accent"
-                        android:textSize="13sp"
-                        android:visibility="invisible" />
+                        android:layout_marginTop="2dp"
+                        android:text="@string/pick_apps_card_sub"
+                        android:textColor="@color/muted"
+                        android:textSize="11.5sp" />
                 </LinearLayout>
+
+                <TextView
+                    android:id="@+id/appsCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/accent"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
             </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="@string/picks_title"
+                android:textColor="@color/text"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvPicks"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_card"
+                android:lineSpacingExtra="6dp"
+                android:padding="16dp"
+                android:text="@string/picks_empty"
+                android:textColor="@color/muted"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnClearPicks"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_ghost"
+                android:text="@string/clear_picks"
+                android:textAllCaps="false"
+                android:textColor="@color/muted"
+                android:textSize="13.5sp"
+                android:visibility="gone" />
 
             <Button
                 android:id="@+id/next1"
                 android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:layout_marginTop="22dp"
+                android:layout_height="56dp"
+                android:layout_marginTop="18dp"
                 android:background="@drawable/bg_button"
                 android:text="@string/next"
                 android:textAllCaps="false"
-                android:textColor="#07130F"
-                android:textSize="17sp"
+                android:textColor="@color/on_accent"
+                android:textSize="16.5sp"
                 android:textStyle="bold" />
         </LinearLayout>
     </ScrollView>
 
-    <!-- ==================== STEP 2: connection mode ==================== -->
+    <!-- ==================== STEP 2: how to connect ==================== -->
     <ScrollView
         android:id="@+id/step2"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fillViewport="true"
+        android:scrollbars="none"
         android:visibility="gone">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:paddingStart="20dp"
+            android:paddingTop="18dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="24dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/stepPill2b"
+                    android:layout_width="0dp"
+                    android:layout_height="34dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pill"
+                    android:gravity="center"
+                    android:text="@string/step1_pill"
+                    android:textColor="@color/muted"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/stepPill2c"
+                    android:layout_width="0dp"
+                    android:layout_height="34dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pill"
+                    android:gravity="center"
+                    android:text="@string/step2_pill"
+                    android:textColor="@color/accent"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/stepPill2d"
+                    android:layout_width="0dp"
+                    android:layout_height="34dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pill"
+                    android:gravity="center"
+                    android:text="@string/step3_pill"
+                    android:textColor="@color/muted"
+                    android:textSize="12sp" />
+            </LinearLayout>
 
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
                 android:text="@string/step2_title"
                 android:textColor="@color/text"
-                android:textSize="22sp"
+                android:textSize="21sp"
                 android:textStyle="bold" />
 
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="@string/step2_hint"
                 android:textColor="@color/muted"
                 android:textSize="13sp" />
 
-            <RadioGroup
-                android:id="@+id/rgMode"
+            <LinearLayout
+                android:id="@+id/cardWifi"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:orientation="vertical">
+                android:layout_height="86dp"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/bg_cat"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/icon_wifi"
+                    android:textSize="26sp" />
 
                 <LinearLayout
-                    android:id="@+id/cardWifi"
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_cat"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:orientation="horizontal"
-                    android:padding="16dp">
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
-                    <RadioButton
-                        android:id="@+id/rbWifi"
+                    <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:buttonTint="@color/accent"
-                        android:checked="true"
                         android:text="@string/mode_wifi"
                         android:textColor="@color/text"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
                     <TextView
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_weight="1"
+                        android:layout_marginTop="2dp"
                         android:text="@string/mode_wifi_sub"
                         android:textColor="@color/muted"
                         android:textSize="12sp" />
                 </LinearLayout>
 
-                <LinearLayout
-                    android:id="@+id/cardHotspot"
-                    android:layout_width="match_parent"
+                <TextView
+                    android:id="@+id/checkWifi"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_cat"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:orientation="horizontal"
-                    android:padding="16dp">
+                    android:text="@string/check_mark"
+                    android:textColor="@color/accent"
+                    android:textSize="20sp"
+                    android:visibility="invisible" />
+            </LinearLayout>
 
-                    <RadioButton
-                        android:id="@+id/rbHotspot"
+            <LinearLayout
+                android:id="@+id/cardHotspot"
+                android:layout_width="match_parent"
+                android:layout_height="86dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_cat"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/icon_hotspot"
+                    android:textSize="26sp" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:buttonTint="@color/accent"
                         android:text="@string/mode_hotspot"
                         android:textColor="@color/text"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
                     <TextView
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_weight="1"
+                        android:layout_marginTop="2dp"
                         android:text="@string/mode_hotspot_sub"
                         android:textColor="@color/muted"
                         android:textSize="12sp" />
                 </LinearLayout>
-            </RadioGroup>
+
+                <TextView
+                    android:id="@+id/checkHotspot"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/check_mark"
+                    android:textColor="@color/accent"
+                    android:textSize="20sp"
+                    android:visibility="invisible" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/mode_tap_again"
+                android:textColor="@color/muted"
+                android:textSize="11.5sp" />
 
             <Button
                 android:id="@+id/next2"
                 android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:layout_marginTop="22dp"
+                android:layout_height="56dp"
+                android:layout_marginTop="18dp"
                 android:background="@drawable/bg_button"
-                android:text="@string/start_server"
+                android:text="@string/next"
                 android:textAllCaps="false"
-                android:textColor="#07130F"
-                android:textSize="17sp"
+                android:textColor="@color/on_accent"
+                android:textSize="16.5sp"
                 android:textStyle="bold" />
 
             <Button
                 android:id="@+id/back2"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="8dp"
+                android:layout_height="52dp"
+                android:layout_marginTop="10dp"
                 android:background="@drawable/bg_ghost"
                 android:text="@string/back"
                 android:textAllCaps="false"
@@ -385,141 +568,218 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- ==================== STEP 3: running ==================== -->
+    <!-- ==================== STEP 3: run ==================== -->
     <ScrollView
         android:id="@+id/step3"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fillViewport="true"
+        android:scrollbars="none"
         android:visibility="gone">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:paddingStart="20dp"
+            android:paddingTop="18dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="24dp">
 
-            <TextView
-                android:id="@+id/tvStatus"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/status_stopped"
-                android:textColor="@color/muted"
-                android:textSize="15sp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:text="@string/open_on_device"
-                android:textColor="@color/muted"
-                android:textSize="13sp" />
-
-            <TextView
-                android:id="@+id/tvUrl"
+            <LinearLayout
+                android:id="@+id/hotspotIntro"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:fontFamily="monospace"
-                android:text="—"
-                android:textColor="@color/accent"
-                android:textIsSelectable="true"
-                android:textSize="22sp"
-                android:textStyle="bold" />
+                android:orientation="vertical"
+                android:visibility="gone">
 
-            <TextView
-                android:id="@+id/tvHint2"
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/hotspot_title"
+                    android:textColor="@color/text"
+                    android:textSize="21sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/hotspot_hint"
+                    android:textColor="@color/muted"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_card"
+                    android:lineSpacingExtra="8dp"
+                    android:padding="18dp"
+                    android:text="@string/hotspot_steps"
+                    android:textColor="@color/text"
+                    android:textSize="14sp" />
+
+                <Button
+                    android:id="@+id/btnHotspotReady"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="18dp"
+                    android:background="@drawable/bg_button"
+                    android:text="@string/hotspot_ready"
+                    android:textAllCaps="false"
+                    android:textColor="@color/on_accent"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnBackFromHotspot"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_ghost"
+                    android:text="@string/back"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/runBlock"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:textColor="@color/danger"
-                android:textSize="12sp"
-                android:visibility="gone" />
+                android:orientation="vertical">
 
-            <Button
-                android:id="@+id/btnCopy"
-                android:layout_width="wrap_content"
-                android:layout_height="44dp"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/bg_ghost"
-                android:paddingStart="18dp"
-                android:paddingEnd="18dp"
-                android:text="@string/copy"
-                android:textAllCaps="false"
-                android:textColor="@color/text"
-                android:textSize="14sp" />
+                <TextView
+                    android:id="@+id/tvStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/status_stopped"
+                    android:textColor="@color/muted"
+                    android:textSize="14sp" />
 
-            <ImageView
-                android:id="@+id/ivQr"
-                android:layout_width="220dp"
-                android:layout_height="220dp"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="18dp"
-                android:background="@drawable/bg_qr"
-                android:contentDescription="@string/open_on_device"
-                android:padding="10dp"
-                android:scaleType="fitCenter" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="@string/open_on_device"
+                    android:textColor="@color/muted"
+                    android:textSize="12.5sp" />
 
-            <TextView
-                android:id="@+id/tvAlt"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:gravity="center"
-                android:textColor="@color/muted"
-                android:textSize="12sp" />
+                <TextView
+                    android:id="@+id/tvUrl"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="monospace"
+                    android:text="—"
+                    android:textColor="@color/accent"
+                    android:textIsSelectable="true"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/tvSharing"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:gravity="center"
-                android:textColor="@color/muted"
-                android:textSize="12.5sp" />
+                <TextView
+                    android:id="@+id/tvHint2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textColor="@color/danger"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
 
-            <Button
-                android:id="@+id/btnToggle"
-                android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:layout_marginTop="22dp"
-                android:background="@drawable/bg_button_stop"
-                android:text="@string/stop_server"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:textSize="17sp"
-                android:textStyle="bold" />
+                <Button
+                    android:id="@+id/btnCopy"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_ghost"
+                    android:text="@string/copy"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text"
+                    android:textSize="14sp" />
 
-            <Button
-                android:id="@+id/btnChange"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/bg_ghost"
-                android:text="@string/change"
-                android:textAllCaps="false"
-                android:textColor="@color/text"
-                android:textSize="15sp" />
+                <ImageView
+                    android:id="@+id/ivQr"
+                    android:layout_width="220dp"
+                    android:layout_height="220dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="18dp"
+                    android:background="@drawable/bg_qr"
+                    android:contentDescription="@string/open_on_device"
+                    android:padding="12dp"
+                    android:scaleType="fitCenter" />
 
-            <TextView
-                android:id="@+id/tvStorage"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:gravity="center"
-                android:textColor="@color/muted"
-                android:textSize="12sp" />
+                <TextView
+                    android:id="@+id/tvAlt"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center"
+                    android:textColor="@color/muted"
+                    android:textSize="11.5sp" />
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:layout_marginBottom="10dp"
-                android:gravity="center"
-                android:lineSpacingExtra="3dp"
-                android:text="@string/keep_open"
-                android:textColor="@color/muted"
-                android:textSize="12sp" />
+                <TextView
+                    android:id="@+id/tvSharing"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:textColor="@color/text"
+                    android:textSize="13.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvPicksRun"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_card"
+                    android:lineSpacingExtra="6dp"
+                    android:padding="16dp"
+                    android:textColor="@color/muted"
+                    android:textSize="12.5sp" />
+
+                <Button
+                    android:id="@+id/btnToggle"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="20dp"
+                    android:background="@drawable/bg_button_stop"
+                    android:text="@string/stop_server"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16.5sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnChange"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_ghost"
+                    android:text="@string/change"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/tvStorage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:gravity="center"
+                    android:textColor="@color/muted"
+                    android:textSize="11.5sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center"
+                    android:lineSpacingExtra="4dp"
+                    android:text="@string/keep_open"
+                    android:textColor="@color/muted"
+                    android:textSize="11.5sp" />
+            </LinearLayout>
         </LinearLayout>
     </ScrollView>
 </FrameLayout>
