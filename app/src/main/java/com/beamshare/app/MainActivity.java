@@ -2,6 +2,7 @@ package com.beamshare.app;
 
 import android.Manifest;
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -9,6 +10,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
@@ -35,11 +37,14 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Three steps: what to share, how to connect, then the running server.
+ * Three steps: pick the real files or apps to share, pick how to connect, then
+ * run the server. The picks are what the browser sees.
  */
 public class MainActivity extends Activity {
 
     private static final int REQ_PERMS = 77;
+    private static final int REQ_PICK = 101;
+    private static final int REQ_APPS = 102;
 
     private View step1;
     private View step2;
@@ -49,6 +54,7 @@ public class MainActivity extends Activity {
     private LinearLayout cardMusic;
     private LinearLayout cardVideo;
     private LinearLayout cardFiles;
+    private LinearLayout cardApps;
     private LinearLayout cardWifi;
     private LinearLayout cardHotspot;
 
@@ -56,6 +62,10 @@ public class MainActivity extends Activity {
     private TextView checkMusic;
     private TextView checkVideo;
     private TextView checkFiles;
+    private TextView appsCount;
+    private TextView tvPicks;
+    private TextView tvPicksRun;
+    private Button btnClearPicks;
 
     private TextView tvStatus;
     private TextView tvUrl;
@@ -81,11 +91,6 @@ public class MainActivity extends Activity {
     private boolean starting = false;
     private int step = 1;
 
-    private boolean selApp;
-    private boolean selMusic;
-    private boolean selVideo;
-    private boolean selFiles;
-
     private final Runnable tick = new Runnable() {
         @Override
         public void run() {
@@ -109,6 +114,7 @@ public class MainActivity extends Activity {
         cardMusic = (LinearLayout) findViewById(R.id.cardMusic);
         cardVideo = (LinearLayout) findViewById(R.id.cardVideo);
         cardFiles = (LinearLayout) findViewById(R.id.cardFiles);
+        cardApps = (LinearLayout) findViewById(R.id.cardApps);
         cardWifi = (LinearLayout) findViewById(R.id.cardWifi);
         cardHotspot = (LinearLayout) findViewById(R.id.cardHotspot);
 
@@ -116,6 +122,10 @@ public class MainActivity extends Activity {
         checkMusic = (TextView) findViewById(R.id.checkMusic);
         checkVideo = (TextView) findViewById(R.id.checkVideo);
         checkFiles = (TextView) findViewById(R.id.checkFiles);
+        appsCount = (TextView) findViewById(R.id.appsCount);
+        tvPicks = (TextView) findViewById(R.id.tvPicks);
+        tvPicksRun = (TextView) findViewById(R.id.tvPicksRun);
+        btnClearPicks = (Button) findViewById(R.id.btnClearPicks);
 
         tvStatus = (TextView) findViewById(R.id.tvStatus);
         tvUrl = (TextView) findViewById(R.id.tvUrl);
@@ -136,25 +146,54 @@ public class MainActivity extends Activity {
         rbHotspot = (RadioButton) findViewById(R.id.rbHotspot);
 
         prefs = getSharedPreferences("beamshare", MODE_PRIVATE);
-        selApp = prefs.getBoolean("cat_app", false);
-        selMusic = prefs.getBoolean("cat_music", false);
-        selVideo = prefs.getBoolean("cat_video", false);
-        selFiles = prefs.getBoolean("cat_files", true);
-        if (!selApp && !selMusic && !selVideo && !selFiles) {
-            selFiles = true;
-        }
         if (prefs.getBoolean("hotspot", false)) {
             rbHotspot.setChecked(true);
         } else {
             rbWifi.setChecked(true);
         }
-        renderSelection();
-        ServerState.cats = catsString();
 
-        bindCategory(cardApp, checkApp, 0);
-        bindCategory(cardMusic, checkMusic, 1);
-        bindCategory(cardVideo, checkVideo, 2);
-        bindCategory(cardFiles, checkFiles, 3);
+        checkApp.setVisibility(View.GONE);
+        checkMusic.setVisibility(View.GONE);
+        checkVideo.setVisibility(View.GONE);
+        checkFiles.setVisibility(View.GONE);
+
+        cardVideo.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                openPicker("video/*");
+            }
+        });
+        cardMusic.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                openPicker("audio/*");
+            }
+        });
+        cardFiles.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                openPicker("*/*");
+            }
+        });
+        cardApp.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                openPicker("image/*");
+            }
+        });
+        cardApps.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivityForResult(new Intent(MainActivity.this, AppsActivity.class), REQ_APPS);
+            }
+        });
+        btnClearPicks.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Picks.clear(MainActivity.this);
+                refreshPicks();
+            }
+        });
 
         cardWifi.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -183,7 +222,7 @@ public class MainActivity extends Activity {
         next1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (catsString().isEmpty()) {
+                if (Picks.load(MainActivity.this).isEmpty()) {
                     Toast.makeText(MainActivity.this, R.string.pick_one, Toast.LENGTH_SHORT).show();
                     return;
                 }
@@ -232,12 +271,14 @@ public class MainActivity extends Activity {
             }
         });
 
+        refreshPicks();
         showStep(1);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+        refreshPicks();
         handler.removeCallbacks(tick);
         if (step == 3) {
             handler.post(tick);
@@ -262,6 +303,105 @@ public class MainActivity extends Activity {
         }
     }
 
+    // ------------------------------------------------------------ picking
+
+    private void openPicker(String mime) {
+        Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        i.addCategory(Intent.CATEGORY_OPENABLE);
+        i.setType(mime);
+        i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+        i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        i.addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+        try {
+            startActivityForResult(i, REQ_PICK);
+        } catch (ActivityNotFoundException e) {
+            Intent g = new Intent(Intent.ACTION_GET_CONTENT);
+            g.addCategory(Intent.CATEGORY_OPENABLE);
+            g.setType(mime);
+            g.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+            try {
+                startActivityForResult(g, REQ_PICK);
+            } catch (ActivityNotFoundException e2) {
+                Toast.makeText(this, "مفيش تطبيق على الموبايل بيفتح الملفات", Toast.LENGTH_LONG).show();
+            }
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (resultCode != RESULT_OK || data == null) {
+            return;
+        }
+        if (requestCode == REQ_APPS) {
+            ArrayList<String> picked = data.getStringArrayListExtra(AppsActivity.EXTRA_SELECTED);
+            if (picked != null && !picked.isEmpty()) {
+                Picks.addApps(this, picked);
+                Toast.makeText(this, getString(R.string.apps_added, picked.size()), Toast.LENGTH_SHORT).show();
+            }
+            refreshPicks();
+            return;
+        }
+        if (requestCode == REQ_PICK) {
+            List<Uri> uris = new ArrayList<>();
+            ClipData clip = data.getClipData();
+            if (clip != null) {
+                for (int i = 0; i < clip.getItemCount(); i++) {
+                    uris.add(clip.getItemAt(i).getUri());
+                }
+            } else if (data.getData() != null) {
+                uris.add(data.getData());
+            }
+            int added = Picks.addUris(this, uris);
+            if (added == 0 && !uris.isEmpty()) {
+                Toast.makeText(this, "الملفات دي كانت مختارة قبل كده", Toast.LENGTH_SHORT).show();
+            }
+            refreshPicks();
+        }
+    }
+
+    private void refreshPicks() {
+        List<Picks.Item> items = Picks.load(this);
+        ServerState.cats = Picks.catsCsv(items);
+
+        int apps = 0;
+        for (Picks.Item it : items) {
+            if (it.cat().equals("app")) {
+                apps++;
+            }
+        }
+        appsCount.setText(apps > 0 ? String.valueOf(apps) : "");
+
+        if (items.isEmpty()) {
+            tvPicks.setText(R.string.picks_empty);
+            btnClearPicks.setVisibility(View.GONE);
+            tvPicksRun.setText(R.string.picks_empty);
+            return;
+        }
+        btnClearPicks.setVisibility(View.VISIBLE);
+        String summary = summary(items);
+        tvPicks.setText(summary);
+        tvPicksRun.setText(summary);
+    }
+
+    private String summary(List<Picks.Item> items) {
+        StringBuilder sb = new StringBuilder(getString(R.string.picks_count, items.size()));
+        sb.append("\n");
+        int shown = 0;
+        for (Picks.Item it : items) {
+            if (shown >= 8) {
+                sb.append(getString(R.string.picks_more, items.size() - 8));
+                break;
+            }
+            if (shown > 0) {
+                sb.append("\n");
+            }
+            sb.append("• ").append(it.name);
+            shown++;
+        }
+        return sb.toString();
+    }
+
     // ------------------------------------------------------------- steps
 
     private void showStep(int n) {
@@ -276,105 +416,54 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void bindCategory(final LinearLayout card, final TextView check, final int which) {
-        card.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                boolean now;
-                switch (which) {
-                    case 0:
-                        selApp = !selApp;
-                        now = selApp;
-                        break;
-                    case 1:
-                        selMusic = !selMusic;
-                        now = selMusic;
-                        break;
-                    case 2:
-                        selVideo = !selVideo;
-                        now = selVideo;
-                        break;
-                    default:
-                        selFiles = !selFiles;
-                        now = selFiles;
-                        break;
-                }
-                card.setSelected(now);
-                check.setVisibility(now ? View.VISIBLE : View.INVISIBLE);
-                saveCats();
-            }
-        });
-    }
-
-    private void renderSelection() {
-        cardApp.setSelected(selApp);
-        cardMusic.setSelected(selMusic);
-        cardVideo.setSelected(selVideo);
-        cardFiles.setSelected(selFiles);
-        checkApp.setVisibility(selApp ? View.VISIBLE : View.INVISIBLE);
-        checkMusic.setVisibility(selMusic ? View.VISIBLE : View.INVISIBLE);
-        checkVideo.setVisibility(selVideo ? View.VISIBLE : View.INVISIBLE);
-        checkFiles.setVisibility(selFiles ? View.VISIBLE : View.INVISIBLE);
-    }
-
-    private void saveCats() {
-        prefs.edit()
-                .putBoolean("cat_app", selApp)
-                .putBoolean("cat_music", selMusic)
-                .putBoolean("cat_video", selVideo)
-                .putBoolean("cat_files", selFiles)
-                .apply();
-        ServerState.cats = catsString();
-    }
-
-    private String catsString() {
-        StringBuilder sb = new StringBuilder();
-        if (selApp) {
-            sb.append("app");
-        }
-        if (selMusic) {
-            if (sb.length() > 0) {
-                sb.append(',');
-            }
-            sb.append("music");
-        }
-        if (selVideo) {
-            if (sb.length() > 0) {
-                sb.append(',');
-            }
-            sb.append("video");
-        }
-        if (selFiles) {
-            if (sb.length() > 0) {
-                sb.append(',');
-            }
-            sb.append("files");
-        }
-        return sb.toString();
-    }
-
     private String sharingText() {
+        List<Picks.Item> items = Picks.load(this);
+        int v = 0;
+        int im = 0;
+        int mu = 0;
+        int ap = 0;
+        int fi = 0;
+        for (Picks.Item it : items) {
+            String c = it.cat();
+            if ("video".equals(c)) {
+                v++;
+            } else if ("image".equals(c)) {
+                im++;
+            } else if ("music".equals(c)) {
+                mu++;
+            } else if ("app".equals(c)) {
+                ap++;
+            } else {
+                fi++;
+            }
+        }
         StringBuilder sb = new StringBuilder();
-        if (selApp) {
-            sb.append(getString(R.string.cat_app));
+        if (v > 0) {
+            sb.append(v).append(" فيديو");
         }
-        if (selMusic) {
+        if (im > 0) {
             if (sb.length() > 0) {
                 sb.append("، ");
             }
-            sb.append(getString(R.string.cat_music));
+            sb.append(im).append(" صورة");
         }
-        if (selVideo) {
+        if (mu > 0) {
             if (sb.length() > 0) {
                 sb.append("، ");
             }
-            sb.append(getString(R.string.cat_video));
+            sb.append(mu).append(" أغنية");
         }
-        if (selFiles) {
+        if (ap > 0) {
             if (sb.length() > 0) {
                 sb.append("، ");
             }
-            sb.append(getString(R.string.cat_files));
+            sb.append(ap).append(" تطبيق");
+        }
+        if (fi > 0) {
+            if (sb.length() > 0) {
+                sb.append("، ");
+            }
+            sb.append(fi).append(" ملف");
         }
         return sb.toString();
     }
@@ -403,9 +492,6 @@ public class MainActivity extends Activity {
         List<String> perms = new ArrayList<>();
         if (Build.VERSION.SDK_INT >= 33) {
             perms.add(Manifest.permission.POST_NOTIFICATIONS);
-            perms.add(Manifest.permission.READ_MEDIA_AUDIO);
-            perms.add(Manifest.permission.READ_MEDIA_VIDEO);
-            perms.add(Manifest.permission.READ_MEDIA_IMAGES);
         } else {
             perms.add(Manifest.permission.READ_EXTERNAL_STORAGE);
         }
@@ -426,10 +512,10 @@ public class MainActivity extends Activity {
     private void startServer() {
         starting = true;
         ServerState.error = null;
-        ServerState.cats = catsString();
+        ServerState.cats = Picks.catsCsv(Picks.load(this));
         Intent i = new Intent(this, ServerService.class);
         i.setAction(ServerService.ACTION_START);
-        i.putExtra(ServerService.EXTRA_CATS, catsString());
+        i.putExtra(ServerService.EXTRA_CATS, ServerState.cats);
         if (Build.VERSION.SDK_INT >= 26) {
             startForegroundService(i);
         } else {
